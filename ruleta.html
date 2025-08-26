@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta - Los Blood Casino</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen">
+  <h1 class="text-4xl font-bold mb-6">🎡 Ruleta</h1>
+  <button onclick="jugarRuleta()" class="px-6 py-3 bg-green-700 rounded-2xl shadow-lg hover:bg-green-600">Girar Ruleta</button>
+  <p id="resultado" class="mt-5 text-lg"></p>
+
+  <script>
+    function jugarRuleta() {
+      const colores = ["rojo", "negro", "verde"];
+      const probabilidades = [0.45, 0.45, 0.1];
+      let random = Math.random();
+      let resultado;
+      if (random < probabilidades[0]) resultado = "rojo";
+      else if (random < probabilidades[0] + probabilidades[1]) resultado = "negro";
+      else resultado = "verde";
+
+      let ganancia = 0;
+      if (resultado === "rojo" || resultado === "negro") ganancia = 2;
+      if (resultado === "verde") ganancia = 3;
+
+      document.getElementById("resultado").innerText = "La ruleta cayó en: " + resultado + " | Ganancia: x" + ganancia;
+    }
+  </script>
+</body>
+</html>
